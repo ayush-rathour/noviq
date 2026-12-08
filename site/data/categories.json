@@ -1,0 +1,32 @@
+[
+  {
+    "id": "study",
+    "title": "Study",
+    "tagline": "Revise faster",
+    "description": "Interview and exam notes written to be revised, not just read."
+  },
+  {
+    "id": "content",
+    "title": "Content",
+    "tagline": "Publish with confidence",
+    "description": "Post drafts, scripts and outlines you edit into your own voice."
+  },
+  {
+    "id": "templates",
+    "title": "Templates",
+    "tagline": "Start from something good",
+    "description": "README, docs and client templates you copy, fill in and ship."
+  },
+  {
+    "id": "posters",
+    "title": "Posters",
+    "tagline": "Make your desk useful",
+    "description": "Print-ready developer and design posters in A-series and poster sizes."
+  },
+  {
+    "id": "bundle",
+    "title": "Bundles",
+    "tagline": "Better together",
+    "description": "Related packs and posters in a single order, at a saving."
+  }
+]

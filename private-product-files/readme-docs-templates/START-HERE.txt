@@ -1,0 +1,90 @@
+DEVELOPER README & DOCS TEMPLATES: START HERE
+=============================================
+
+Thank you for buying this pack from NOVIQ. It contains 13 ready-to-fill
+templates that make a project look finished: READMEs, contribution rules, a
+changelog, issue and pull-request forms, a project proposal, a decision record
+and an API document.
+
+
+TWO FORMATS, SAME CONTENT
+-------------------------
+Every template comes twice. Use whichever suits you.
+
+  txt/    Plain text. Open in Notepad, TextEdit or any code editor. Best for
+          copying into a repository. Several templates use simple Markdown
+          marks (# for headings, - for lists) because that is what GitHub
+          displays. Paste the text into a file with the name shown below.
+
+  word/   Word (.docx). Formatted for Word, Google Docs or LibreOffice. Best
+          for documents you send or print, such as the proposal, the decision
+          record and the API document.
+
+
+HOW TO USE A TEMPLATE
+---------------------
+1. Open the file and copy its text (or save a copy of the Word file).
+2. Search for text in [square brackets] and replace each one with your own
+   details.
+3. Delete any section that does not apply. A short, true README beats a long,
+   empty one.
+4. Save it under the filename shown in the list below.
+
+
+WHAT IS INSIDE
+--------------
+01-README-basic           save as README.md
+                          Small projects, class work, tools
+
+02-README-full-project    save as README.md
+                          Apps and portfolio projects
+
+03-README-api-or-library  save as README.md
+                          APIs, packages and libraries
+
+04-CONTRIBUTING           save as CONTRIBUTING.md
+                          Telling people how to help
+
+05-CODE_OF_CONDUCT        save as CODE_OF_CONDUCT.md
+                          Setting community expectations
+
+06-SECURITY               save as SECURITY.md
+                          Saying how to report a vulnerability
+
+07-CHANGELOG              save as CHANGELOG.md
+                          Recording what changed in each version
+
+08-PROJECT-PROPOSAL       save with any name
+                          Pitching a project or a freelance job
+
+09-ADR-decision-record    save in docs/decisions/
+                          Recording why you chose something
+
+10-API-endpoint-doc       save in docs/
+                          Documenting one API endpoint
+
+11-ISSUE-bug-report       save as .github/ISSUE_TEMPLATE/bug_report.md
+                          Structured bug reports
+
+12-ISSUE-feature-request  save as .github/ISSUE_TEMPLATE/feature_request.md
+                          Structured feature ideas
+
+13-PULL-REQUEST-template  save as .github/PULL_REQUEST_TEMPLATE.md
+                          Consistent pull requests
+
+
+TIPS THAT MAKE A README WORK
+----------------------------
+- Put what the project does in the first two lines. Visitors decide quickly.
+- Add a screenshot or a short GIF near the top for anything with a screen.
+- Make "how to run it" copy-and-paste ready and test it in a clean folder.
+- Link to a live demo if you have one.
+
+
+LICENCE
+-------
+See LICENSE-NOVIQ.txt. In short: use and adapt these templates in your own and
+your clients' projects. Do not resell or redistribute the files themselves.
+
+Questions or a damaged file? Use the contact form on the NOVIQ site and
+include your order reference.

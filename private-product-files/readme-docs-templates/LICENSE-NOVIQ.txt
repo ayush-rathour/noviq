@@ -1,0 +1,15 @@
+NOVIQ Developer README & Docs Templates: Licence
+
+You may:
+- use and adapt these templates in personal, academic and client projects
+- publish the filled-in documents (README, CONTRIBUTING, etc.) in any repo
+
+You may not:
+- resell, share or redistribute these template files themselves, alone or
+  as part of another pack, course or product
+- claim the unmodified template pack as your own work
+
+The templates are provided "as is". The security and conduct templates are
+starting points, not legal advice.
+
+(c) NOVIQ. All rights reserved.
