@@ -1,0 +1,7 @@
+# Paid product files must never be committed or deployed
+private-product-files/
+NOVIQ-Deliverables/
+ready-to-send/
+*.docx~
+.DS_Store
+Thumbs.db
