@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>NOVIQ</title>
+  <rect width="64" height="64" rx="16" fill="#0d1230"/>
+  <rect x="14" y="15" width="9" height="34" fill="#f5f4ef"/>
+  <path d="M23 15h9.5L41 49h-9.5Z" fill="#cbf36a"/>
+  <rect x="41" y="24" width="9" height="25" fill="#f5f4ef"/>
+  <rect x="41" y="15" width="9" height="9" fill="#8b73ff"/>
+</svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Ayush Rathour" />
+    <meta name="theme-color" content="#0d1230" />
+    <meta property="og:site_name" content="NOVIQ" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Explore resources | NOVIQ</title>
+    <meta
+      name="description"
+      content="Browse every NOVIQ Word and text pack, template, content pack and developer poster."
+    />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sen:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/chatbot.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <section class="light ph">
+        <div class="w">
+          <p class="eyebrow">FIND THE RIGHT RESOURCE</p>
+          <h1>All resources</h1>
+          <p class="lead">Search by topic, then filter by collection.</p>
+          <div class="tools">
+            <input
+              id="sq"
+              type="search"
+              placeholder="Search interview, README, LinkedIn, poster"
+              aria-label="Search"
+            /><select id="so" aria-label="Sort resources">
+              <option value="featured">Featured first</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </div>
+          <div class="filters" id="fl"></div>
+          <p id="cnt" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="light" style="padding-top: 16px">
+        <div class="w">
+          <div class="grid" id="ex" style="margin-top: 0"></div>
+        </div>
+      </section>
+    </main>
+    <div id="ftr"></div>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/chatbot.js" defer></script>
+  </body>
+</html>

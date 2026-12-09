@@ -1,20 +1,21 @@
 # NOVIQ: Word & text packs and developer posters
 
-**Only `site/` is deployed.**
+**The repository root is the website.** Cloudflare Pages serves it directly (build command: none, output directory: `/`).
 
 ```
 NOVIQ/
-├── site/          <- the website (deploy this)
-├── .gitignore     <- keeps paid product files out of git
-└── README.md      <- this file
+├── index.html, explore.html, ...   <- the website pages
+├── css/  js/  data/  assets/       <- site files
+├── .gitignore                      <- keeps paid product files out of git
+└── README.md                       <- this file
 ```
 
 Paid product files are **not** stored in this project. They live in the
 separate, private `NOVIQ-Deliverables/` folder (`ready-to-send/` has one zip
 per product, `products/` has the same files unzipped). Never copy them into
-`site/` or commit them to the repository.
+this repository or commit them.
 
-## Catalogue (`site/data/products.json`, 14 items)
+## Catalogue (`data/products.json`, 14 items)
 
 | Category | Items | Price |
 |---|---|---|
@@ -38,18 +39,18 @@ All paid products are finished; their delivery zips are in
 3. Web3Forms emails you the order with a reference like `NVQ-XXXXXX`.
 4. You confirm the payment in your bank, then email the files.
 
-Your UPI ID and Web3Forms key in `site/js/main.js` were not changed.
+Your UPI ID and Web3Forms key in `js/main.js` were not changed.
 
 ## Adding or editing a product
 
-Edit `site/data/products.json`. Each product has: `id`, `title`, `slug`,
+Edit `data/products.json`. Each product has: `id`, `title`, `slug`,
 `category` (study / content / templates / posters / bundle), `price_inr`,
 `description`, `level`, `format` (e.g. `["Word","TXT"]`), `audience`,
 `includes[]`, `good_to_know`, `licence`, and optionally `featured`, `badge`,
 `files`, `sample` (a short text excerpt shown on the page), `sizes` (posters),
 `cover` images, and `bundle_of` (list of product ids, for bundles; the saving
 is calculated automatically). Free items use `"price_inr": 0` and a `file`
-path inside `site/assets/free/`. **Never put paid files inside `site/`.**
+path inside `assets/free/`. **Never put paid files inside the repo.**
 
 ## Other changes carried over from v2
 - New categories, copy, FAQ, refund policy (8 Dec 2026), meta tags, chatbot.
@@ -71,5 +72,5 @@ path inside `site/assets/free/`. **Never put paid files inside `site/`.**
 - Consider a business UPI account instead of a personal handle.
 
 ## Run locally
-In `site/` run `python3 -m http.server 8000` and open http://localhost:8000
+In this folder run `python3 -m http.server 8000` and open http://localhost:8000
 (the catalogue loads with fetch, so opening the HTML files directly won't work).
