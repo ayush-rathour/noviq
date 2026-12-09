@@ -525,7 +525,7 @@ const Checkout = {
             <p class="co-lead">Almost done. Tell us where to send your files and which payment to match.</p>
             <div class="co-field"><label for="co-e">Your email <small>(files are sent here)</small></label><input id="co-e" name="email" type="email" autocomplete="email" inputmode="email" required></div>
             <div class="co-field"><label for="co-u">UPI transaction ID <small>(12 digits, shown in your UPI app)</small></label><input id="co-u" name="utr" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="e.g. 412345678901" required></div>
-            <input type="text" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn co-go" type="submit">Confirm order <span>→</span></button>
             <button type="button" class="co-back" data-co-back>← Back to payment</button>
             <p class="co-msg" role="alert" hidden></p>
@@ -594,7 +594,7 @@ const Checkout = {
           "message",
           `Order ${ref}\nAmount: ${inr(total)} (UPI)\nUPI transaction ID: ${utr}\nCustomer email: ${email}\n\nItems:\n${list}`,
         );
-        body.append("botcheck", form.botcheck.value);
+        if (form.botcheck.checked) body.append("botcheck", "true");
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { Accept: "application/json" },
