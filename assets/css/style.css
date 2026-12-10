@@ -268,7 +268,7 @@ section {
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  background: url(../assets/icons/favicon.svg) center/cover no-repeat;
+  background: url(../icons/favicon.svg) center/cover no-repeat;
   box-shadow: 0 6px 14px -6px #0d123080;
   transition: transform 0.45s var(--ease);
 }
