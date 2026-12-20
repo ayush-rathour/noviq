@@ -6,11 +6,10 @@ fulfilled in a separate Orders Dashboard (see `docs/ORDERS.md`).
 ```
 noviq/
 ├── *.html                   <- pages (index, explore, product, bundles, free-resources,
-│                               blog, blog-note, about, contact, refund, 404)
+│                               about, contact, refund, 404)
 ├── site.webmanifest
 ├── data/
-│   ├── products.json        <- the catalogue (14 items)
-│   └── blog-notes.json
+│   └── products.json        <- the catalogue (13 items)
 ├── assets/
 │   ├── css/                 style.css, responsive.css, chatbot.css
 │   ├── js/
@@ -21,9 +20,9 @@ noviq/
 │   │   ├── qr.js            <- UPI QR code generator
 │   │   ├── orders.js        <- sends orders to the dashboard (+ email backup)
 │   │   ├── checkout.js      <- checkout dialog (pay, confirm, done)
-│   │   └── chatbot.js, blog.js, support.js
+│   │   └── chatbot.js, support.js
 │   ├── icons/               favicons and app icons
-│   └── free/                the two free downloads (the only files served)
+│   └── free/                the free download (the only file served)
 ├── docs/ORDERS.md           <- how the store and dashboard talk
 ├── .gitignore
 └── README.md

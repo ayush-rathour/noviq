@@ -254,9 +254,6 @@ body.nq-open .nq-btn {
   font-weight: 700;
   color: var(--ink, #0d1230);
 }
-.nq-note .nq-main small {
-  color: #4b7a00;
-}
 .nq-acts {
   display: flex;
   gap: 8px;

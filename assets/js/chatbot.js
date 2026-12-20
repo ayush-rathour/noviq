@@ -1,6 +1,6 @@
 /* NOVIQ assistant
  * A built-in guide that runs entirely in the browser. It searches the product
- * catalogue and Blog Notes, and answers common questions from the site's own
+ * catalogue and answers common questions from the site's own
  * FAQ. No external service, API key or tracking is involved.
  */
 (() => {
@@ -152,7 +152,7 @@
   /* ------------------------------------------------------------------ *
    * Search index
    * ------------------------------------------------------------------ */
-  const buildIndex = (products, notes) => {
+  const buildIndex = (products) => {
     const entries = [];
     products.forEach((p) =>
       entries.push({
@@ -168,21 +168,6 @@
           [(p.format || []).join(" "), 2],
           [p.level, 1.2],
           [(p.sizes || []).join(" "), 1],
-        ],
-      }),
-    );
-    notes.forEach((n) =>
-      entries.push({
-        kind: "note",
-        item: n,
-        fields: [
-          [n.title, 5],
-          [n.category, 2],
-          [n.description, 2],
-          [(n.sections || []).map((s) => s.heading).join(" "), 1.5],
-          [(n.terms || []).map((t) => t.term).join(" "), 2],
-          [n.intro, 1],
-          [n.takeaway, 0.8],
         ],
       }),
     );
@@ -282,8 +267,9 @@
   /* ------------------------------------------------------------------ *
    * Question and filter detection
    * ------------------------------------------------------------------ */
-  const NOTE_RE =
-    /\b(blog|blogs|note|notes|article|articles|read|reading|explain|explained|explanation|what is|what are|what's|whats|how does|how do|why|difference|versus|vs|meaning|understand|works?)\b/;
+  // Question filler that carries no topic, so it is dropped before ranking.
+  const FILLER_RE =
+    /\b(note|notes|read|reading|explain|explained|explanation|what is|what are|what's|whats|how does|how do|why|difference|versus|vs|meaning|understand|works?)\b/;
 
   const budgetOf = (s) => {
     const m =
@@ -304,11 +290,6 @@
       re: /\b(free library|free resources?|free downloads?|free page)\b/,
       href: "free-resources.html",
       label: "Open the free library",
-    },
-    {
-      re: /\b(blog|notes|articles)\b/,
-      href: "blog.html",
-      label: "Open Blog Notes",
     },
     { re: /\babout\b/, href: "about.html", label: "About NOVIQ" },
     { re: /\bcontact\b/, href: "contact.html", label: "Contact NOVIQ" },
@@ -338,7 +319,7 @@
       id: "thanks",
       re: /\b(thanks|thank you|thx|ty|appreciate|shukriya|dhanyavad)\b/,
       html: () => "<p>You're welcome! Anything else I can help you find?</p>",
-      chips: ["Show free resources", "Read blog notes", "Contact support"],
+      chips: ["Show free resources", "Contact support"],
       fb: false,
     },
     {
@@ -366,7 +347,7 @@
       id: "identity",
       re: /\b(who are you|what are you|are you (a |an )?(bot|ai|human|real|robot|person)|your name)\b/,
       html: () =>
-        "<p>I'm the NOVIQ guide, an automated assistant built into this site. I search NOVIQ's resources, free downloads and Blog Notes, and answer from the site's own FAQ. I'm not a person, so for anything I can't answer, the team replies by email.</p>",
+        "<p>I'm the NOVIQ guide, an automated assistant built into this site. I search NOVIQ's resources and free downloads, and answer from the site's own FAQ. I'm not a person, so for anything I can't answer, the team replies by email.</p>",
       chips: ["How do I order?", "Show free resources", "Contact support"],
     },
 
@@ -530,7 +511,7 @@
       re: /\b(try before|sample|trial|demo|preview|test the quality|before i buy)\b/,
       html: () =>
         `<p>Yes. The free library has resources you can download without paying, so you can judge the quality first. Previews of paid files never contain the complete file.</p><p>${link("free-resources.html", "Open the free library")}</p>`,
-      chips: ["Show free resources", "Read blog notes"],
+      chips: ["Show free resources", "How do I order?"],
     },
     {
       id: "formats",
@@ -578,7 +559,7 @@
       id: "about",
       re: /\b(about noviq|what is noviq|who (is|are) noviq|who made|who runs|made in)\b/,
       html: () =>
-        `<p>NOVIQ is a digital store made in India. It sells ready-to-use Word and text packs (interview notes, content drafts, templates) and printable developer posters, plus free downloads and Blog Notes.</p><p>${link("about.html", "Read more about NOVIQ")}</p>`,
+        `<p>NOVIQ is a digital store made in India. It sells ready-to-use Word and text packs (interview notes, content drafts, templates) and printable developer posters, plus free downloads.</p><p>${link("about.html", "Read more about NOVIQ")}</p>`,
       chips: ["Show free resources", "How do I order?"],
     },
     {
@@ -592,7 +573,6 @@
         "Show Study packs",
         "Show Templates",
         "Show free resources",
-        "Read blog notes",
       ],
       links: [{ label: "Explore all", href: "explore.html" }],
     },
@@ -635,7 +615,6 @@
     chips: [
       "How do I order?",
       "Show free resources",
-      "Read blog notes",
       { label: "Browse everything", href: "explore.html" },
       {
         label: "Ask the team",
@@ -669,7 +648,7 @@
 
     const all = tokens(lower);
     const qTokens = all.filter(
-      (t) => !FILTER_TOKENS.has(t) && !NOTE_RE.test(t) && t !== "note",
+      (t) => !FILTER_TOKENS.has(t) && !FILLER_RE.test(t) && t !== "note",
     );
     const catTok = qTokens.find((t) => CAT_WORDS[t]);
     const contentTokens = qTokens.filter((t) => !CAT_WORDS[t]);
@@ -678,25 +657,11 @@
     // person also named a topic ("learn python"), so score on the topic only.
     const scoreTokens = contentTokens.length ? contentTokens : qTokens;
 
-    const noteIntent = NOTE_RE.test(lower);
     const hasFilter = Object.keys(f).length > 0;
     const productEntries = ctx.index.filter((e) => e.kind === "product");
-    const noteEntries = ctx.index.filter((e) => e.kind === "note");
 
-    // ---- Nothing to search for: browse by filter, or list latest notes.
+    // ---- Nothing to search for: browse by filter.
     if (!qTokens.length || f.cat) {
-      if (noteIntent && !hasFilter) {
-        const list = noteEntries.slice(0, PAGE_SIZE + 1);
-        if (list.length)
-          return {
-            html: "<p>Here are some Blog Notes to start with. They're free to read.</p>",
-            cards: list,
-            chips: [
-              { label: "Open Blog Notes", href: "blog.html" },
-              "Show free resources",
-            ],
-          };
-      }
       if (hasFilter || priceAsk || cheap) {
         let pool = filterPool(productEntries, f);
         if (!pool.length) pool = productEntries;
@@ -761,36 +726,11 @@
       prods = rank(productEntries);
       relaxed = prods.length > 0;
     }
-    const useNotes = !f.max && !f.format && !f.level;
-    const notes = useNotes ? rank(noteEntries) : [];
+    if (!prods.length) return null;
 
-    // Keep the best notes only if they are relevant relative to resources.
-    const topP = prods[0]?.s || 0;
-    const goodNotes = notes.filter(
-      (n) => noteIntent || !topP || n.s >= topP * 0.6,
-    );
-
-    if (!prods.length && !goodNotes.length) return null;
-
-    let cards, lead;
-    if (noteIntent && goodNotes.length) {
-      cards = [
-        ...goodNotes.slice(0, PAGE_SIZE).map((x) => x.e),
-        ...prods.slice(0, 2).map((x) => x.e),
-      ];
-      lead = "Here are Blog Notes that explain this";
-      if (prods.length) lead += ", plus resources you can go deeper with";
-    } else {
-      cards = [
-        ...prods.slice(0, PAGE_SIZE).map((x) => x.e),
-        ...goodNotes.slice(0, prods.length ? 1 : PAGE_SIZE).map((x) => x.e),
-      ];
-      lead = prods.length
-        ? `Here's what I found`
-        : "I didn't find a resource for that, but these Blog Notes are free to read";
-    }
-    let html = `<p>${lead}:</p>`;
-    if (priceAsk && prods.length) {
+    const cards = prods.slice(0, PAGE_SIZE).map((x) => x.e);
+    let html = `<p>Here's what I found:</p>`;
+    if (priceAsk) {
       const top = prods[0].e.item;
       html =
         prods.length === 1 || prods[0].s >= (prods[1]?.s || 0) * 1.5
@@ -799,18 +739,12 @@
     }
     if (relaxed)
       html = `<p>I couldn't find an exact match for those filters, so these are the closest resources:</p>`;
-    if (
-      /\b(buy|order|purchase)\b/.test(lower) &&
-      cards.some((c) => c.kind === "product")
-    )
+    if (/\b(buy|order|purchase)\b/.test(lower))
       html += `<p>To order, tap <i>Buy now</i> on a resource, or add it to your cart.</p>`;
 
     const mainTok = contentTokens[0] || qTokens[0];
     const shownSet = new Set(cards);
-    const rest = [
-      ...prods.map((x) => x.e),
-      ...goodNotes.map((x) => x.e),
-    ].filter((e) => !shownSet.has(e));
+    const rest = prods.map((x) => x.e).filter((e) => !shownSet.has(e));
     return {
       html,
       cards,
@@ -927,7 +861,7 @@
       }
     }
 
-    // "Open the blog", "take me to bundles", and so on.
+    // "Take me to bundles", "open the free library", and so on.
     if (/\b(go to|open|take me|navigate|visit|link to|page)\b/.test(lower)) {
       const page = PAGES.find((p) => p.re.test(lower));
       if (page)
@@ -948,17 +882,16 @@
     return fb;
   };
 
-  const makeContext = (products, notes) => {
+  const makeContext = (products) => {
     const vocab = new Set();
-    [
-      ...products.map((p) => `${p.title} ${p.category}`),
-      ...notes.map((n) => n.title),
-    ].forEach((t) =>
+    products
+      .map((p) => `${p.title} ${p.category}`)
+      .forEach((t) =>
       norm(t)
         .split(" ")
         .forEach((w) => w.length >= 5 && vocab.add(w)),
     );
-    return { products, notes, index: buildIndex(products, notes), vocab };
+    return { products, index: buildIndex(products), vocab };
   };
 
   const Engine = { reply, makeContext, tokens, buildIndex, autocorrect };
@@ -969,7 +902,7 @@
   /* ------------------------------------------------------------------ *
    * UI
    * ------------------------------------------------------------------ */
-  const KEY = "noviq_chat_v2";
+  const KEY = "noviq_chat_v3";
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const store = {
     read() {
@@ -989,10 +922,6 @@
   };
 
   const cardHTML = (e) => {
-    if (e.kind === "note") {
-      const n = e.item;
-      return `<div class="nq-card nq-note"><a class="nq-main" href="blog-note.html?slug=${encodeURIComponent(n.slug)}"><small>Blog note · ${esc(n.category)}</small><b>${esc(n.title)}</b><span>${esc(n.description)}</span><em>${esc(n.read_time)} · Free to read</em></a></div>`;
-    }
     const p = e.item;
     const meta = [money(p), p.level, (p.format || []).map(fmtLabel).join(" · ")]
       .filter(Boolean)
@@ -1057,16 +986,10 @@
     // Catalogue loads the first time it's needed.
     let ctxPromise = null;
     const getContext = () =>
-      (ctxPromise ??= Promise.all([
-        fetch("data/products.json")
-          .then((r) => (r.ok ? r.json() : []))
-          .catch(() => []),
-        fetch("data/blog-notes.json")
-          .then((r) => (r.ok ? r.json() : []))
-          .catch(() => []),
-      ]).then(([p, n]) =>
-        makeContext(Array.isArray(p) ? p : [], Array.isArray(n) ? n : []),
-      ));
+      (ctxPromise ??= fetch("data/products.json")
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [])
+        .then((p) => makeContext(Array.isArray(p) ? p : [])));
 
     const renderChips = (chips = []) => {
       chipsBox.innerHTML = chips
@@ -1104,7 +1027,7 @@
     const restore = () => {
       log.innerHTML = "";
       if (!state.msgs.length) {
-        const r = reply("hello", { products: [], notes: [], index: [] }, {});
+        const r = reply("hello", { products: [], index: [] }, {});
         state.msgs.push({
           role: "bot",
           html: r.html,
@@ -1157,7 +1080,6 @@
         };
       if (
         !ctx.products.length &&
-        !ctx.notes.length &&
         !r.cards.length &&
         /couldn't find/.test(r.html)
       )

@@ -7,11 +7,8 @@
 /* ---------- 1. Foundations: nothing is allowed to push its parent wider ---------- */
 :where(
   .w,
-  .article-layout,
-  .article-content,
   .product-detail,
   .product-copy,
-  .blog-card,
   .tile,
   .card,
   .step,
@@ -34,7 +31,7 @@
 :where(button, .btn, .chip, summary, a) {
   -webkit-tap-highlight-color: transparent;
 }
-:where(button, .btn, .chip, .blog-filter) {
+:where(button, .btn, .chip) {
   touch-action: manipulation;
 }
 button:disabled {
@@ -312,22 +309,6 @@ main > div > section:first-child {
     width: 100%;
   }
 
-  /* article + blog */
-  .article-hero {
-    padding-bottom: 36px;
-  }
-  .article-count {
-    font-size: 0.75rem;
-  }
-  .article-intro {
-    font-size: 1.08rem;
-  }
-  .blog-toolbar {
-    gap: 12px;
-  }
-  .blog-search {
-    width: 100%;
-  }
   .thanks-actions {
     flex-wrap: wrap;
   }
@@ -391,9 +372,6 @@ main > div > section:first-child {
   .stats {
     gap: var(--s4) var(--s5);
   }
-  .article-content > section {
-    padding-left: 28px;
-  }
   .cov {
     padding: 18px;
   }
@@ -422,12 +400,7 @@ main > div > section:first-child {
   .hero-links a {
     padding: 9px 16px;
   }
-  .blog-filter {
-    min-height: 40px;
-  }
-  .more,
-  .article-back,
-  .blog-bottom a {
+  .more {
     display: inline-block;
     padding-block: 8px;
   }
@@ -439,8 +412,7 @@ main > div > section:first-child {
   .card:hover,
   .tile:hover,
   .btn:hover,
-  .ib:hover,
-  .blog-card:hover {
+  .ib:hover {
     transform: none;
   }
 }

@@ -304,29 +304,6 @@
     "licence": "Print for personal use (home, desk, classroom). Don't resell, redistribute or print copies for sale."
   },
   {
-    "id": "free-reading-pack",
-    "title": "NOVIQ Free Reading Pack: 8 Blog Notes",
-    "slug": "free-reading-pack",
-    "category": "study",
-    "price_inr": 0,
-    "files": 17,
-    "file": "assets/free/noviq-free-reading-pack.zip",
-    "description": "Eight plain-English notes on how the web works, as text files and Word documents you can read, print or annotate.",
-    "level": "Beginner",
-    "format": [
-      "TXT",
-      "Word"
-    ],
-    "audience": "Beginners who want to understand the web, and anyone who wants to see the quality of NOVIQ's files before buying.",
-    "includes": [
-      "Eight notes: internet, Git vs GitHub, UI vs UX, HTML/CSS/JS, APIs, databases, deployment, security",
-      "Each note as a .txt file and a Word (.docx) file",
-      "Glossary and check-your-understanding questions in every note"
-    ],
-    "good_to_know": "The same notes are free to read on the Blog Notes page.",
-    "licence": "Free to read, keep and share with credit to NOVIQ. Please don't sell it."
-  },
-  {
     "id": "free-readme-template",
     "title": "Free README Template",
     "slug": "free-readme-template",
